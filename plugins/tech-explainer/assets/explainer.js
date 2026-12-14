@@ -9,9 +9,8 @@
    [data-c="name"] the same component everywhere (legend chip, diagram group, table row). Hovering,
                    focusing or tapping a chip, or hovering a diagram group, lights that component up.
    video[autoplay] paused, with controls, when the reader asks for reduced motion.
-   <html data-sound> a soft click (about 20 ms, made with Web Audio, no file) when the reader presses a
-                   step, view or chip button. Only on a press, never on autoplay. Leave the attribute out
-                   for silence.
+   <html data-sound> a short sound when the reader presses a step, view or chip button: an <audio data-sfx>
+                   file on the page, or a made click. Only on a press, never on autoplay. See "sound on press".
 
    Reduced motion: no autoplay, no moving packets, no transitions; stepping by hand still works.
    Test it: the artifact viewer honours the OS setting, so check a page with reduced motion on and off. */
@@ -24,27 +23,51 @@
     ? { back: '‹ Trước', next: 'Tiếp ›', play: '▶ Chạy', pause: '❚❚ Dừng', again: '↺ Lại', step: 'Bước' }
     : { back: '‹ Back', next: 'Next ›', play: '▶ Play', pause: '❚❚ Pause', again: '↺ Again', step: 'Step' };
 
-  // ---- soft click: a short band-passed noise burst, built once on the first press ----
-  let audio = null, noise = null;
-  const tick = (on = true) => {
-    if (!root.hasAttribute('data-sound')) return;
-    try {
-      if (!audio) {
-        audio = new AudioContext();
-        noise = audio.createBuffer(1, Math.round(audio.sampleRate * 0.03), audio.sampleRate);
-        const d = noise.getChannelData(0);
-        for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 4);
-      }
-      if (audio.state === 'suspended') audio.resume();
-      const src = audio.createBufferSource(), band = audio.createBiquadFilter(), gain = audio.createGain();
-      src.buffer = noise;
-      band.type = 'bandpass'; band.Q.value = 1.2;
-      band.frequency.value = (on ? 3200 : 2400) * (0.95 + Math.random() * 0.1);
-      gain.gain.value = 0.35;
-      src.connect(band).connect(gain).connect(audio.destination);
-      src.start();
-    } catch (e) { /* no Web Audio: stay silent */ }
+  // ---- sound on press ----
+  // <html data-sound>          the first <audio data-sfx="name" src="sfx/..."> on the page, else a made click
+  // <html data-sound="name">   that sound;  "synth": the made click;  "off" or no attribute: silence
+  // <select data-sound-pick>   lets the reader choose; its option values are those names
+  const sfxFiles = [...document.querySelectorAll('audio[data-sfx]')];
+  const sfxBuf = {};
+  let ctx = null, noise = null;
+  const wake = () => {  // an AudioContext may only start inside a user gesture
+    if (ctx) return ctx.state === 'suspended' && ctx.resume();
+    try { ctx = new AudioContext(); } catch (e) { return; }
+    for (const el of sfxFiles) {
+      fetch(el.currentSrc || el.src).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b))
+        .then((d) => { sfxBuf[el.dataset.sfx] = d; }).catch(() => { /* played by the element instead */ });
+    }
   };
+  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, wake, { capture: true });
+  const tick = (on = true) => {
+    const want = root.getAttribute('data-sound');
+    if (want === null || want === 'off') return;
+    const el = want === 'synth' ? null : sfxFiles.find((f) => f.dataset.sfx === want) || sfxFiles[0];
+    const rate = on ? 1 : 0.84;  // letting go sounds a little lower than pressing
+    try {
+      if (el && ctx && sfxBuf[el.dataset.sfx]) {
+        const src = ctx.createBufferSource(), gain = ctx.createGain();
+        src.buffer = sfxBuf[el.dataset.sfx]; src.playbackRate.value = rate; gain.gain.value = 0.7;
+        src.connect(gain).connect(ctx.destination); src.start();
+      } else if (el) {
+        const a = el.cloneNode(); a.volume = 0.7; a.playbackRate = rate; a.play().catch(() => {});
+      } else if (ctx) {  // a short band-passed noise burst
+        if (!noise) {
+          noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.03), ctx.sampleRate);
+          const d = noise.getChannelData(0);
+          for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 4);
+        }
+        const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
+        src.buffer = noise; band.type = 'bandpass'; band.Q.value = 1.2;
+        band.frequency.value = (on ? 3200 : 2400) * (0.95 + Math.random() * 0.1); gain.gain.value = 0.35;
+        src.connect(band).connect(gain).connect(ctx.destination); src.start();
+      }
+    } catch (e) { /* no audio: stay silent */ }
+  };
+  for (const pick of document.querySelectorAll('select[data-sound-pick]')) {
+    pick.value = root.getAttribute('data-sound') || pick.value;
+    pick.addEventListener('change', () => { root.setAttribute('data-sound', pick.value); tick(); });
+  }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.stepbar button, .seg button');
     if (b && !b.disabled) tick();

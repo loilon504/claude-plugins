@@ -136,3 +136,10 @@ Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact view
   step, view and chip presses a ~20 ms band-passed noise click made with Web Audio (no file, never on
   autoplay; pinning clicks higher than letting go). Checked in headless Chrome: 4 presses, 4 sounds, one
   AudioContext. Not heard by ear here.
+- **changed** (user: the made click "chưa hay"; wants soft, not harsh, a bit catchy): pages can play sound
+  files. `<audio data-sfx>` + `<html data-sound="name">`, a `select[data-sound-pick]`, build.py copies
+  wav/mp3/ogg/m4a. B now offers 12 Kenney Interface Sounds (CC0, from the Calinou/kenney-interface-sounds
+  mirror; kenney.nl answers 403 to scripts), trimmed, mono, all at -6 dBFS peak, 88 KB in all; default
+  `drop`. Checked in headless Chrome (pick, press, pin, synth, off). In the artifact viewer the frame's
+  requests are not visible to the extension, so the sound there is for the user to hear. The user picks
+  the default for the skill.

@@ -88,8 +88,10 @@ or annotated file carry the page. Text is the caption, never the wall.
 - **Let the reader try** where it beats reading: step through a flow (`data-steps`), flip before/after
   (`data-toggle`), hover a component to find it everywhere (`data-c`). One idea each; motion explains,
   never decorates, and every part works with reduced motion and without the script.
-  The template's `<html data-sound>` gives each press a soft ~20 ms click (made in the page, no file,
-  never on autoplay); remove the attribute for a silent page.
+  The template's `<html data-sound>` gives each press a short sound, never on autoplay: a made click, or
+  a file named by `<audio data-sfx="name" src="sfx/...">` (short, level-matched, licence in the footer:
+  CC0 sets such as Kenney's are safe). `<select data-sound-pick>` lets the reader choose; remove the
+  attribute for a silent page.
 - Conclusion first, then the evidence. Each section opens by saying what it shows, in one line.
 - Plain words. Explain a term the first time it appears, or leave it out.
 - Every claim about code cites `file:line`; quote the lines exactly (components.md, "Code proof"). Every

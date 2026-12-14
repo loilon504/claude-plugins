@@ -49,8 +49,9 @@ TEXT_FACES = [
 ICON_SOURCE = os.path.join(FONTS, 'maple-mono-nf-regular.ttf')
 ICON_FALLBACK = os.path.join(FONTS, 'maple-icons-common.woff2')
 MEDIA_TYPES = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
-               '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm'}
-MEDIA_RE = re.compile(r'''(\b(?:src|poster|href)=")([^"#?:]+?\.(?:png|jpe?g|gif|webp|svg|mp4|webm|avif|heic))"''', re.I)
+               '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm',
+               '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4'}
+MEDIA_RE = re.compile(r'''(\b(?:src|poster|href)=")([^"#?:]+?\.(?:png|jpe?g|gif|webp|svg|mp4|webm|wav|mp3|ogg|m4a|avif|heic))"''', re.I)
 VI_LETTERS = set('ăâđêôơưạảãáàặẳẵắằậẩẫấầẹẻẽéèệểễếềịỉĩíìọỏõóòộổỗốồợởỡớờụủũúùựửữứừỵỷỹýỳ')
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-sound>
+<html lang="vi" data-sound="drop">
 <meta charset="utf-8">
 <title>Claude Duet ngoài đời</title>
 <meta name="claude:search" content="Trang tiếng Việt giải thích Claude Duet, agent chủ động của Anthropic, qua cách người dùng thật dùng nó trong công việc: ảnh chụp một ngày làm việc, sơ đồ chạy từng bước của một vòng check-in, bảng các việc đã giao và kết quả, ý kiến người dùng, giới hạn và câu hỏi thường gặp.">
@@ -34,6 +34,38 @@ td .nf { margin-right: 4px; }
     <a href="#start"><i class="nf">&#xF0336;</i>Bắt đầu thế nào</a>
     <a href="#questions"><i class="nf">&#xF0625;</i>Hỏi đáp</a>
   </nav>
+  <div class="sound-pick">
+    <label><i class="nf">&#xF057E;</i> Âm khi bấm
+      <select data-sound-pick>
+        <option value="drop">drop 1 · 111 ms · vừa, có tiếng "tõm"</option>
+        <option value="glass">glass 2 · 126 ms · vừa, trong</option>
+        <option value="bong">bong 1 · 125 ms · trầm</option>
+        <option value="pluck">pluck 1 · 95 ms · sáng, gảy dây</option>
+        <option value="select1">select 1 · 46 ms · vừa</option>
+        <option value="tick4">tick 4 · 42 ms · vừa</option>
+        <option value="toggle">toggle 4 · 59 ms · sáng</option>
+        <option value="select7">select 7 · 48 ms · sáng</option>
+        <option value="click2">click 2 · 12 ms · khô, ngắn</option>
+        <option value="click3">click 3 · 13 ms · khô, ngắn</option>
+        <option value="tick2">tick 2 · 23 ms · sáng, nhỏ</option>
+        <option value="tick1">tick 1 · 11 ms · sáng, rất ngắn</option>
+        <option value="synth">bản cũ · tiếng tạo trong trang</option>
+        <option value="off">tắt tiếng</option>
+      </select></label>
+    <span>Chọn một âm, rồi bấm nút giờ, nút Tiếp hay một chip để nghe.</span>
+  </div>
+  <audio data-sfx="drop" src="sfx/drop_001.wav" preload="auto"></audio>
+  <audio data-sfx="glass" src="sfx/glass_002.wav" preload="auto"></audio>
+  <audio data-sfx="bong" src="sfx/bong_001.wav" preload="auto"></audio>
+  <audio data-sfx="pluck" src="sfx/pluck_001.wav" preload="auto"></audio>
+  <audio data-sfx="select1" src="sfx/select_001.wav" preload="auto"></audio>
+  <audio data-sfx="tick4" src="sfx/tick_004.wav" preload="auto"></audio>
+  <audio data-sfx="toggle" src="sfx/toggle_004.wav" preload="auto"></audio>
+  <audio data-sfx="select7" src="sfx/select_007.wav" preload="auto"></audio>
+  <audio data-sfx="click2" src="sfx/click_002.wav" preload="auto"></audio>
+  <audio data-sfx="click3" src="sfx/click_003.wav" preload="auto"></audio>
+  <audio data-sfx="tick2" src="sfx/tick_002.wav" preload="auto"></audio>
+  <audio data-sfx="tick1" src="sfx/tick_001.wav" preload="auto"></audio>
 </header>
 
 <!-- ============ hero: real media ============ -->
@@ -275,6 +307,7 @@ td .nf { margin-right: 4px; }
 <footer>
   <p><i class="nf">&#xF062C;</i> Đọc ngày 15/12/2026 từ: <a href="https://claude.com/product/claude-duet">trang sản phẩm</a>, <a href="https://claude.com/resources/articles/claude-duet">bài ra mắt 21/10</a>, <a href="https://claude.com/changelog/claude-duet-out-of-research-preview">changelog 10/12</a>, <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">bài 10/12</a>, <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">help center</a>; review của <a href="https://www.chatprd.ai/how-i-ai/claude-duet-review">ChatPRD</a>, <a href="https://www.nocode.mba/articles/claude-duet-review">No Code MBA</a>, <a href="https://www.aiagentslibrary.com/blog/claude-duet-review/">AI Agents Library</a>, <a href="https://cctest.ai/en/articles/claude-duet-review-useful-at-connecting-dots-still-bad-at-restraint">CCTest</a>, <a href="https://www.eesel.ai/blog/claude-duet-review">eesel</a>; <a href="https://news.ycombinator.com/item?id=50292727">HN 50292727</a>, <a href="https://news.ycombinator.com/item?id=50186037">HN 50186037</a>, <a href="https://news.ycombinator.com/item?id=50841937">HN 50841937</a>.</p>
   <p>Ảnh: chụp từ demo trên trang sản phẩm Anthropic, bản quyền thuộc Anthropic.</p>
+  <p>Âm thanh: bộ <a href="https://kenney.nl/assets/interface-sounds">Interface Sounds</a> của Kenney, giấy phép CC0.</p>
 </footer>
 
 </div>

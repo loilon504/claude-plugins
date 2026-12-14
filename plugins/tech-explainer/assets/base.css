@@ -267,6 +267,12 @@ table.sbs tr.fold td { background: var(--zone); color: var(--muted); text-align:
 .btn:disabled { opacity: 0.45; cursor: default; }
 .seg button:focus-visible, .btn:focus-visible, .chip[data-c]:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
 html:not(.js) .seg { display: none; }
+/* sound picker: <div class="sound-pick"><label>... <select data-sound-pick>...</select></label></div> */
+.sound-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 14px 0 0; font-size: 0.86rem; color: var(--muted); }
+.sound-pick label { display: inline-flex; align-items: center; gap: 8px; }
+.sound-pick select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; min-height: 36px; padding: 4px 10px; }
+.sound-pick select:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
+html:not(.js) .sound-pick { display: none; }
 .js [data-toggle] [data-view][hidden] { display: none; }
 
 /* step-through diagram: [data-steps] figure, [data-step="n"] parts, one note per step */
