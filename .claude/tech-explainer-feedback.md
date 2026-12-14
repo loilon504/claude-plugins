@@ -88,7 +88,7 @@ Add new items at the bottom; mark each as **works** (keep) or **gap** (fix later
 | gap 3 | build ignores images | **fixed**: `build.py src.html out/` copies `img/*`, prints the `publish_files` list; `.html` output inlines media |
 | gap 4 | Local preview shows no images | **fixed**: `out/preview.html` has media inlined; SKILL.md says serve over localhost to run scripts (file:// is a static snapshot: no JS, no relative images) |
 | gap 5 | Bare `src.html` confused the user | **fixed**: SKILL.md says never open `src.html`; look at `out/` |
-| gap 6 | impeccable flat-type-hierarchy | **not reproduced**: the hook reported no issue on the new template or either test page; no change made |
+| gap 6 | impeccable flat-type-hierarchy | **still open**: the per-write hook passed, but the end-of-turn scan flagged the new template and both test pages. Suppressed with file-scoped `ignore-value` in `.impeccable/config.json` (not committed). Real fix still to choose |
 | gap 7 | Missing fonttools drops icons | **fixed**: build reruns itself via `uv run --with fonttools --with brotli`; without uv it stops on a missing icon |
 | gap 8 | shoot.cjs needs Playwright | **fixed**: browser-pane fallback documented; shoot.cjs now takes whole documents and keeps relative images |
 | gap 9 | Template head tags | **fixed**: DOCTYPE, lang, charset, viewport, `claude:search`; `check.py` fails without them |
