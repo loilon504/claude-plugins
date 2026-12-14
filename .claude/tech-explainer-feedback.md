@@ -143,3 +143,5 @@ Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact view
   `drop`. Checked in headless Chrome (pick, press, pin, synth, off). In the artifact viewer the frame's
   requests are not visible to the extension, so the sound there is for the user to hear. The user picks
   the default for the skill.
+- **changed** (user: liked click 2, click 3, bong; asked for all of them quieter): press volume 0.7 -> 0.4
+  (about -5 dB; the made click 0.35 -> 0.2). B defaults to `click2` and lists the three liked ones first.

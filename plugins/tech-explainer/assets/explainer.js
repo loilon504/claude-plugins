@@ -28,6 +28,7 @@
   // <html data-sound="name">   that sound;  "synth": the made click;  "off" or no attribute: silence
   // <select data-sound-pick>   lets the reader choose; its option values are those names
   const sfxFiles = [...document.querySelectorAll('audio[data-sfx]')];
+  const VOL = 0.4;  // files at -6 dBFS peak; a press should sit under the reader's music, not over it
   const sfxBuf = {};
   let ctx = null, noise = null;
   const wake = () => {  // an AudioContext may only start inside a user gesture
@@ -47,10 +48,10 @@
     try {
       if (el && ctx && sfxBuf[el.dataset.sfx]) {
         const src = ctx.createBufferSource(), gain = ctx.createGain();
-        src.buffer = sfxBuf[el.dataset.sfx]; src.playbackRate.value = rate; gain.gain.value = 0.7;
+        src.buffer = sfxBuf[el.dataset.sfx]; src.playbackRate.value = rate; gain.gain.value = VOL;
         src.connect(gain).connect(ctx.destination); src.start();
       } else if (el) {
-        const a = el.cloneNode(); a.volume = 0.7; a.playbackRate = rate; a.play().catch(() => {});
+        const a = el.cloneNode(); a.volume = VOL; a.playbackRate = rate; a.play().catch(() => {});
       } else if (ctx) {  // a short band-passed noise burst
         if (!noise) {
           noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.03), ctx.sampleRate);
@@ -59,7 +60,7 @@
         }
         const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
         src.buffer = noise; band.type = 'bandpass'; band.Q.value = 1.2;
-        band.frequency.value = (on ? 3200 : 2400) * (0.95 + Math.random() * 0.1); gain.gain.value = 0.35;
+        band.frequency.value = (on ? 3200 : 2400) * (0.95 + Math.random() * 0.1); gain.gain.value = VOL / 2;
         src.connect(band).connect(gain).connect(ctx.destination); src.start();
       }
     } catch (e) { /* no audio: stay silent */ }
