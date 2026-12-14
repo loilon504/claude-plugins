@@ -1,4 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" data-sound>
+<meta charset="utf-8">
 <title>Two to four word name</title>
+<meta name="claude:search" content="Two to four plain sentences on what the page explains, what a reader does with it, how it looks (diagrams, screenshots, code proofs), and other names for it. Under 600 characters.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*@FONTS@*/
@@ -11,12 +16,13 @@
 <header>
   <div class="eyebrow"><i class="nf">&#xF0868;</i>Project · what part of it</div>
   <h1>Two to four word name</h1>
-  <p class="lead">What these parts decide, and what the reader can do after reading: two or three sentences, the page's thesis.</p>
+  <p class="lead">The page's thesis in one or two short sentences: what the reader can do after reading.</p>
   <div class="legend">
-    <!-- one chip per component of the system: its slot colour and icon, kept on every later mention -->
-    <span class="chip"><i class="nf c-blue">&#xF048B;</i>service</span>
-    <span class="chip"><i class="nf c-teal">&#xF171A;</i>worker</span>
-    <span class="chip"><i class="nf c-plum">&#xF0709;</i>supervisor</span>
+    <!-- one chip per component: its slot colour and icon, kept on every later mention.
+         data-c names it, so hovering the chip lights it up in every diagram and table that carries the same data-c. -->
+    <span class="chip" data-c="service"><i class="nf c-blue">&#xF048B;</i>service</span>
+    <span class="chip" data-c="worker"><i class="nf c-teal">&#xF171A;</i>worker</span>
+    <span class="chip" data-c="supervisor"><i class="nf c-plum">&#xF0709;</i>supervisor</span>
   </div>
   <nav class="toc" aria-label="Contents">
     <a href="#overview"><i class="nf">&#xF0982;</i>Overview</a>
@@ -24,43 +30,55 @@
   </nav>
 </header>
 
-<section aria-label="Key points">
-  <div class="keys">
-    <div class="key"><i class="nf c-teal">&#xF04FC;</i><b>The first thing to know</b><p>One or two sentences a reader keeps after closing the page.</p></div>
-    <div class="key"><i class="nf c-plum">&#xF107C;</i><b>The second</b><p>One or two sentences.</p></div>
-    <div class="key"><i class="nf c-good">&#xF05E1;</i><b>The answer, short</b><p>One or two sentences.</p></div>
-  </div>
+<!-- ============ hero: ONE of these, the thing the eye lands on first ============
+     a) real media of the thing working (screenshot, GIF, short MP4): components.md "Hero"
+     b) a verdict, when the reader asked "should I?": components.md "Verdict"
+     c) the main diagram, stepping through the flow (below)                                   -->
+<section class="hero" aria-label="At a glance">
+  <figure class="fig" data-steps data-autoplay>
+    <div class="scroll">
+    <svg class="dg" viewBox="0 0 1160 150" role="img" aria-label="The worker asks the service for a build, then the supervisor restarts the app.">
+      <defs>
+        <marker id="d1t" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-teal" d="M0,0 L8,4 L0,8 z"/></marker>
+      </defs>
+      <g data-c="worker" data-step="1">
+        <rect class="b-teal" x="40" y="40" width="220" height="64" rx="10"/>
+        <text class="ttl t-teal" x="150" y="67" text-anchor="middle"><tspan class="ic">&#xF171A;</tspan> worker</text>
+        <text class="sub" x="150" y="88" text-anchor="middle">every 20 minutes</text>
+      </g>
+      <g data-c="service" data-step="2">
+        <rect class="b-blue" x="470" y="40" width="220" height="64" rx="10"/>
+        <text class="ttl t-blue" x="580" y="67" text-anchor="middle"><tspan class="ic">&#xF048B;</tspan> service</text>
+        <text class="sub" x="580" y="88" text-anchor="middle">holds the pinned build</text>
+        <line class="ln ln-teal" x1="260" y1="72" x2="466" y2="72" marker-end="url(#d1t)"/>
+        <text class="sub halo" x="363" y="62" text-anchor="middle">GET latest</text>
+        <circle class="pkt pkt-teal" r="6" cx="0" cy="0"><animateMotion dur="0.9s" begin="indefinite" fill="freeze" path="M260,72 L460,72"/></circle>
+      </g>
+      <g data-c="supervisor" data-step="3">
+        <rect class="b-plum" x="900" y="40" width="220" height="64" rx="10"/>
+        <text class="ttl t-plum" x="1010" y="67" text-anchor="middle"><tspan class="ic">&#xF0709;</tspan> supervisor</text>
+        <text class="sub" x="1010" y="88" text-anchor="middle">restarts the app</text>
+        <line class="ln ln-teal" x1="690" y1="72" x2="896" y2="72" marker-end="url(#d1t)"/>
+        <text class="sub halo" x="793" y="62" text-anchor="middle">restart X:*</text>
+        <circle class="pkt pkt-teal" r="6" cx="0" cy="0"><animateMotion dur="0.9s" begin="indefinite" fill="freeze" path="M690,72 L890,72"/></circle>
+      </g>
+    </svg>
+    </div>
+    <ol class="step-notes">
+      <li><b>The worker wakes up</b> every 20 minutes.</li>
+      <li><b>It asks the service</b> for the latest pinned build.</li>
+      <li><b>The supervisor restarts</b> the app on the new build.</li>
+    </ol>
+  </figure>
 </section>
 
 <!-- ============ overview ============ -->
 <section id="overview">
   <h2><span class="ib"><i class="nf">&#xF0982;</i></span>Overview</h2>
   <div class="prose">
-    <p>Say what the figure shows before the figure.</p>
+    <p>One or two short sentences on what the block below shows. The block carries the explanation, not this text.</p>
   </div>
-  <figure class="fig">
-    <div class="scroll">
-    <svg class="dg" viewBox="0 0 1160 150" role="img" aria-label="The worker asks the service for a build, then the supervisor restarts the app.">
-      <defs>
-        <marker id="d1t" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-teal" d="M0,0 L8,4 L0,8 z"/></marker>
-      </defs>
-      <rect class="b-teal" x="40" y="40" width="220" height="64" rx="10"/>
-      <text class="ttl t-teal" x="150" y="67" text-anchor="middle"><tspan class="ic">&#xF171A;</tspan> worker</text>
-      <text class="sub" x="150" y="88" text-anchor="middle">every 20 minutes</text>
-      <rect class="b-blue" x="470" y="40" width="220" height="64" rx="10"/>
-      <text class="ttl t-blue" x="580" y="67" text-anchor="middle"><tspan class="ic">&#xF048B;</tspan> service</text>
-      <text class="sub" x="580" y="88" text-anchor="middle">holds the pinned build</text>
-      <rect class="b-plum" x="900" y="40" width="220" height="64" rx="10"/>
-      <text class="ttl t-plum" x="1010" y="67" text-anchor="middle"><tspan class="ic">&#xF0709;</tspan> supervisor</text>
-      <text class="sub" x="1010" y="88" text-anchor="middle">restarts the app</text>
-      <line class="ln ln-teal" x1="260" y1="72" x2="466" y2="72" marker-end="url(#d1t)"/>
-      <text class="sub halo" x="363" y="62" text-anchor="middle">GET latest</text>
-      <line class="ln ln-teal" x1="690" y1="72" x2="896" y2="72" marker-end="url(#d1t)"/>
-      <text class="sub halo" x="793" y="62" text-anchor="middle">restart X:*</text>
-    </svg>
-    </div>
-    <figcaption>One sentence on how to read the figure, and what it leaves out.</figcaption>
-  </figure>
+  <!-- a table, an annotated config, a code proof, a gallery or a before/after toggle: components.md -->
 </section>
 
 <!-- ============ questions ============ -->
@@ -76,3 +94,4 @@
 </footer>
 
 </div>
+<script>/*@JS@*/</script>
