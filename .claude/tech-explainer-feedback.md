@@ -145,3 +145,7 @@ Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact view
   the default for the skill.
 - **changed** (user: liked click 2, click 3, bong; asked for all of them quieter): press volume 0.7 -> 0.4
   (about -5 dB; the made click 0.35 -> 0.2). B defaults to `click2` and lists the three liked ones first.
+- **decided** (user picked click 2): Kenney `click_002` (CC0) is now the skill's built-in press sound,
+  `assets/sfx/click.wav`, inlined by build.py and decoded without fetch. Fixed on the way: a press that
+  disables its own button (Back at step 1, Next at the last) made no sound; the listener now runs in the
+  capture phase. Checked in headless Chrome: built-in click, synth and off.

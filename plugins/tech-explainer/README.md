@@ -30,3 +30,8 @@ Ask for it in words ("explain how X and Y work together, as a page") or by name.
 
 Maple Mono NF and JetBrains Mono Nerd Font, under the SIL Open Font License 1.1 (`fonts/*-license.txt`).
 `fonts/glyphnames.json` is from Nerd Fonts 3.5.1.
+
+## Sound
+
+`assets/sfx/click.wav`, the press sound, is `click_002` from Kenney's Interface Sounds, CC0
+(`assets/sfx/LICENSE.txt`).

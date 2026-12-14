@@ -9,8 +9,8 @@
    [data-c="name"] the same component everywhere (legend chip, diagram group, table row). Hovering,
                    focusing or tapping a chip, or hovering a diagram group, lights that component up.
    video[autoplay] paused, with controls, when the reader asks for reduced motion.
-   <html data-sound> a short sound when the reader presses a step, view or chip button: an <audio data-sfx>
-                   file on the page, or a made click. Only on a press, never on autoplay. See "sound on press".
+   <html data-sound> a short, quiet sound when the reader presses a step, view or chip button: the
+                   built-in click, or an <audio data-sfx> file on the page. Only on a press, never on autoplay. See "sound on press".
 
    Reduced motion: no autoplay, no moving packets, no transitions; stepping by hand still works.
    Test it: the artifact viewer honours the OS setting, so check a page with reduced motion on and off. */
@@ -24,16 +24,38 @@
     : { back: '‹ Back', next: 'Next ›', play: '▶ Play', pause: '❚❚ Pause', again: '↺ Again', step: 'Step' };
 
   // ---- sound on press ----
-  // <html data-sound>          the first <audio data-sfx="name" src="sfx/..."> on the page, else a made click
-  // <html data-sound="name">   that sound;  "synth": the made click;  "off" or no attribute: silence
+  // <html data-sound>          the first <audio data-sfx="name" src="sfx/..."> on the page, else the
+  //                            built-in click (Kenney "click_002", CC0, inlined by build.py)
+  // <html data-sound="name">   that sound;  "click": the built-in click;  "synth": a made noise click;
+  //                            "off" or no attribute: silence
   // <select data-sound-pick>   lets the reader choose; its option values are those names
   const sfxFiles = [...document.querySelectorAll('audio[data-sfx]')];
   const VOL = 0.4;  // files at -6 dBFS peak; a press should sit under the reader's music, not over it
   const sfxBuf = {};
-  let ctx = null, noise = null;
+  const CLICK = '/*@CLICK@*/';  // base64 of assets/sfx/click.wav, 16-bit PCM
+  let ctx = null, noise = null, click = null;
+  const pcm = (b64) => {  // a WAV in base64 to an AudioBuffer, without fetch (the viewer may block it)
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), v = new DataView(bytes.buffer);
+    let ch = 1, rate = 44100, at = 12;
+    while (at + 8 <= bytes.length) {
+      const id = String.fromCharCode(...bytes.subarray(at, at + 4)), len = v.getUint32(at + 4, true);
+      if (id === 'fmt ') { ch = v.getUint16(at + 10, true); rate = v.getUint32(at + 12, true); }
+      if (id === 'data') {
+        const n = Math.floor(len / 2 / ch), buf = ctx.createBuffer(ch, n, rate);
+        for (let c = 0; c < ch; c++) {
+          const d = buf.getChannelData(c);
+          for (let k = 0; k < n; k++) d[k] = v.getInt16(at + 8 + (k * ch + c) * 2, true) / 32768;
+        }
+        return buf;
+      }
+      at += 8 + len + (len & 1);
+    }
+    return null;
+  };
   const wake = () => {  // an AudioContext may only start inside a user gesture
     if (ctx) return ctx.state === 'suspended' && ctx.resume();
     try { ctx = new AudioContext(); } catch (e) { return; }
+    if (!CLICK.startsWith('/*')) try { click = pcm(CLICK); } catch (e) { /* the made click instead */ }
     for (const el of sfxFiles) {
       fetch(el.currentSrc || el.src).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b))
         .then((d) => { sfxBuf[el.dataset.sfx] = d; }).catch(() => { /* played by the element instead */ });
@@ -43,12 +65,13 @@
   const tick = (on = true) => {
     const want = root.getAttribute('data-sound');
     if (want === null || want === 'off') return;
-    const el = want === 'synth' ? null : sfxFiles.find((f) => f.dataset.sfx === want) || sfxFiles[0];
+    const el = sfxFiles.find((f) => f.dataset.sfx === want) || (want === '' ? sfxFiles[0] : null);
+    const own = !el && want !== 'synth' && click;  // the built-in click
     const rate = on ? 1 : 0.84;  // letting go sounds a little lower than pressing
     try {
-      if (el && ctx && sfxBuf[el.dataset.sfx]) {
+      if (own || (el && ctx && sfxBuf[el.dataset.sfx])) {
         const src = ctx.createBufferSource(), gain = ctx.createGain();
-        src.buffer = sfxBuf[el.dataset.sfx]; src.playbackRate.value = rate; gain.gain.value = VOL;
+        src.buffer = own || sfxBuf[el.dataset.sfx]; src.playbackRate.value = rate; gain.gain.value = VOL;
         src.connect(gain).connect(ctx.destination); src.start();
       } else if (el) {
         const a = el.cloneNode(); a.volume = VOL; a.playbackRate = rate; a.play().catch(() => {});
@@ -69,10 +92,10 @@
     pick.value = root.getAttribute('data-sound') || pick.value;
     pick.addEventListener('change', () => { root.setAttribute('data-sound', pick.value); tick(); });
   }
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {  // capture: before the press can disable its own button
     const b = e.target.closest('.stepbar button, .seg button');
     if (b && !b.disabled) tick();
-  });
+  }, { capture: true });
 
   const button = (label, cls) => {
     const b = document.createElement('button');

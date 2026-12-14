@@ -88,10 +88,10 @@ or annotated file carry the page. Text is the caption, never the wall.
 - **Let the reader try** where it beats reading: step through a flow (`data-steps`), flip before/after
   (`data-toggle`), hover a component to find it everywhere (`data-c`). One idea each; motion explains,
   never decorates, and every part works with reduced motion and without the script.
-  The template's `<html data-sound>` gives each press a short sound, never on autoplay: a made click, or
-  a file named by `<audio data-sfx="name" src="sfx/...">` (short, level-matched, licence in the footer:
-  CC0 sets such as Kenney's are safe). `<select data-sound-pick>` lets the reader choose; remove the
-  attribute for a silent page.
+  The template's `<html data-sound>` gives each press a short, quiet click (Kenney "click_002", CC0,
+  built in), never on autoplay. Another sound: `<audio data-sfx="name" src="sfx/...">` beside the page
+  (short, level-matched, licence in the footer); `<select data-sound-pick>` lets the reader choose; remove
+  the attribute for a silent page.
 - Conclusion first, then the evidence. Each section opens by saying what it shows, in one line.
 - Plain words. Explain a term the first time it appears, or leave it out.
 - Every claim about code cites `file:line`; quote the lines exactly (components.md, "Code proof"). Every
@@ -124,7 +124,8 @@ or annotated file carry the page. Text is the caption, never the wall.
 |---|---|
 | `assets/template.html` | the starting page: head tags, header, legend, a hero diagram that steps, a section, questions, footer |
 | `assets/base.css` | every style; `build.py` inlines it |
-| `assets/explainer.js` | steps, before/after toggles, hover highlight, reduced-motion video; `build.py` inlines it |
+| `assets/explainer.js` | steps, before/after toggles, hover highlight, reduced-motion video, press sound; `build.py` inlines it |
+| `assets/sfx/click.wav` | the built-in press sound (Kenney, CC0); `build.py` inlines it into the script |
 | `references/components.md` | each block as HTML: hero, verdict, gallery, before/after, video, user evidence, tables, annotated configs, code proofs, side-by-side changes, callouts, options, answers |
 | `references/diagrams.md` | SVG grid, box and text classes, arrows, sequence diagrams, step-through and moving packets |
 | `scripts/check.py` | head tags, long paragraphs, media, step notes, diagram labels (runs `svgfit.py`) |

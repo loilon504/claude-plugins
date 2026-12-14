@@ -15,7 +15,8 @@ In order:
   1. <!--@SBS old="..." new="..."@-->  becomes a side-by-side diff table (paths relative to --root,
                                         which defaults to the page's own folder)
   2. /*@BASE@*/                         becomes assets/base.css
-  3. /*@JS@*/                           becomes assets/explainer.js (steps, toggles, highlight)
+  3. /*@JS@*/                           becomes assets/explainer.js (steps, toggles, highlight, press
+                                        sound), with assets/sfx/click.wav inlined at its /*@CLICK@*/
   4. /*@FONTS@*/                        becomes the @font-face rules: Maple Mono NF (5 styles), JetBrains
                                         Mono NF (2), and an icon font holding the Nerd Font icons the page uses
 
@@ -170,6 +171,8 @@ def main():
 
     if '/*@JS@*/' in page:
         page = page.replace('/*@JS@*/', open(os.path.join(SKILL, 'assets', 'explainer.js'), encoding='utf-8').read())
+        click = base64.b64encode(open(os.path.join(SKILL, 'assets', 'sfx', 'click.wav'), 'rb').read()).decode()
+        page = page.replace('/*@CLICK@*/', click)
     elif re.search(r'data-(steps|toggle|c)=?', page):
         notes.append('WARNING: data-steps / data-toggle / data-c used but no /*@JS@*/ marker: they will not move')
 
