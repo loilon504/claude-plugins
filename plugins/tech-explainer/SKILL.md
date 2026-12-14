@@ -62,7 +62,13 @@ or annotated file carry the page. Text is the caption, never the wall.
    name of two to four words. To update, edit `src.html`, rebuild, and republish the changed files with the
    slug and version. Keep `src.html`, `img/` and `out/` on disk: the page must be rebuildable after an
    account switch.
-10. **Reply** with the link and a short account of what the page says, in the user's language.
+10. **Check the published link** in the real artifact viewer: open it with Claude in Chrome (the person's
+   own Chrome, already signed in to claude.ai; the desktop browser pane usually is not). Confirm the media
+   load from their relative paths, flip each toggle, step each diagram by hand, pin a legend chip. The
+   viewer runs the page in an iframe and honours the OS reduced-motion setting, so note which mode you saw
+   and make sure nothing breaks in it (no autoplay, no packets). Read the console for errors. Republish
+   the changed files if anything is off.
+11. **Reply** with the link and a short account of what the page says, in the user's language.
 
 ## Writing rules
 

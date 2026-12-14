@@ -10,7 +10,8 @@
                    focusing or tapping a chip, or hovering a diagram group, lights that component up.
    video[autoplay] paused, with controls, when the reader asks for reduced motion.
 
-   Reduced motion: no autoplay, no moving packets, no transitions; stepping by hand still works. */
+   Reduced motion: no autoplay, no moving packets, no transitions; stepping by hand still works.
+   Test it: the artifact viewer honours the OS setting, so check a page with reduced motion on and off. */
 {
   const root = document.documentElement;
   root.classList.add('js');
@@ -48,10 +49,12 @@
         const s = +p.dataset.step;
         p.classList.toggle('off', s > i);
         p.classList.toggle('now', s === i);
-        if (s === i && !reduce.matches) {
-          for (const a of p.querySelectorAll('animateMotion, animate, animateTransform')) {
-            try { a.beginElement(); } catch (e) { /* SMIL not supported: the packet just sits */ }
+        for (const a of p.querySelectorAll('animateMotion, animate, animateTransform')) {
+          let go = false;
+          if (s === i && !reduce.matches) {
+            try { a.beginElement(); go = true; } catch (e) { /* no SMIL: the packet stays hidden */ }
           }
+          a.parentElement.classList.toggle('go', go);
         }
       }
       notes.forEach((li, j) => li.classList.toggle('now', j + 1 === i));

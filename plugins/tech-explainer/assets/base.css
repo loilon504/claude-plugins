@@ -283,12 +283,16 @@ html:not(.js) .seg { display: none; }
 .dg .pkt-blue { fill: var(--c-blue); } .dg .pkt-teal { fill: var(--c-teal); } .dg .pkt-plum { fill: var(--c-plum); }
 .dg .pkt-amber { fill: var(--c-amber); } .dg .pkt-olive { fill: var(--c-olive); } .dg .pkt-slate { fill: var(--c-slate); }
 .dg .pkt-good { fill: var(--good); } .dg .pkt-bad { fill: var(--bad); }
-[data-steps] [data-step]:not(.now) .pkt { display: none; }
+/* a packet shows only while its animation runs: never at (0,0), never under reduced motion or without SMIL */
+.dg .pkt { display: none; }
+[data-steps] [data-step].now .pkt.go { display: inline; }
 
 /* hover a component to find it everywhere: data-c="name" on chips, diagram groups and table rows */
 .chip[data-c] { cursor: pointer; }
-.dg [data-c], tr[data-c] td { transition: opacity 0.2s ease, background-color 0.2s ease; }
-.hl-on .dg [data-c]:not(.hl) { opacity: 0.18; }
+.dg :is(rect, line, path, polygon, text, circle), tr[data-c] td { transition: opacity 0.2s ease, background-color 0.2s ease; }
+/* everything in a diagram that is not the chosen component fades, including arrows and unnamed boxes */
+.hl-on .dg :is(rect, line, path, polygon, text, circle):not(.hl, .hl *, defs *) { opacity: 0.18; }
+.hl-on [data-steps] [data-step].off { opacity: 1; }  /* the chosen component shows even in a later step */
 .hl-on .chip[data-c].hl { outline: 2px solid var(--muted); outline-offset: 1px; }
 .hl-on tr[data-c].hl td { background: var(--t-amber); }
 

@@ -115,3 +115,16 @@ Add new items at the bottom; mark each as **works** (keep) or **gap** (fix later
 | interactive parts | 0 | 3 (time toggle, 5-step loop, hover highlight) |
 | `check.py` warnings | 12 | 0 |
 | icons lost without fonttools | 4 (had to swap by hand) | 0 (build reran under uv) |
+
+### Checked on the published pages (Claude in Chrome, 2026-12-15)
+
+The desktop browser pane cannot open claude.ai artifacts (sign-in page); the user's own Chrome can.
+Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact viewer passes into the page.
+
+- B: all 4 images load from `img/`; time toggle works; manual stepping works; no autoplay (correct under
+  reduced motion); no console errors. A: renders.
+- **fixed** a stray packet at the diagram's (0,0) under reduced motion: packets now show only while their
+  animation runs (`.pkt.go`).
+- **fixed** highlight left arrows and unnamed boxes bright: every unchosen diagram part now fades, and a
+  pinned component shows even in a later step.
+- SKILL.md step 10: check the published link with Claude in Chrome, in whichever motion mode it runs.
