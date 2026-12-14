@@ -23,11 +23,15 @@ or annotated file carry the page. Text is the caption, never the wall.
 2. **Gather real media** (a default step, not an extra). Pages with the real thing on screen convince far
    more than prose and drawings. In order of preference:
    - the project's own screenshots, GIFs and demo videos (README, docs, release notes, issues);
-   - capture your own: a screenshot of the running tool or page in the browser pane, a terminal shot, or a
-     short recording (keep clips under ~15 s; MP4 or WebM over a long GIF);
+   - capture your own: `node $SKILL/scripts/capture.cjs URL img/ NAME=JS ...` saves page elements at 2x
+     (sharp on high-density screens) with cookie banners and sticky headers hidden; a terminal shot; or a
+     short recording (keep clips under ~15 s; MP4 or WebM over a long GIF). A 1x browser-pane screenshot
+     looks blurred once the page shows it on a 2x screen: use it only when nothing else runs. Open each
+     shot before using it: a lazy page can leave icons broken or a panel blank;
    - real user evidence: issues, forum and social posts, reviews, with date and link (components.md, "User
      evidence"). Quote a few words at most; say what it means for the reader.
-   Save files as `img/<name>.png|gif|webp|mp4|webm` beside `src.html`. Note each one's source for the
+   Save files as `img/<name>.png|gif|webp|mp4|webm` beside `src.html` (WebP for photos and UI shots: a 2x
+   shot is about a third the size of its PNG). Note each one's source for the
    footer. When none exists, say so with the "No image" block rather than faking one.
 3. **Plan the page.** One thesis (the `h1` and a one- or two-sentence lead), then **one hero** the eye lands
    on: real media of the thing working, a verdict card when the reader asked "should I?", or the main
@@ -123,5 +127,6 @@ or annotated file carry the page. Text is the caption, never the wall.
 | `scripts/build.py` | builds `out/` (index, media, preview) or one `.html` with media inlined |
 | `scripts/icons.py` | `icons.py rocket launch` finds icons by name; `--code f14df` names one |
 | `scripts/svgfit.py` | lists diagram labels that leave their box |
+| `scripts/capture.cjs` | sharp 2x shots of elements of a live page for `img/`, overlays hidden (headless Chrome, no Playwright) |
 | `scripts/shoot.cjs` | screenshots at light, dark and phone width (needs Playwright; else use the browser pane) |
 | `fonts/` | the fonts (SIL Open Font License, see the license files), Nerd Font glyph names |

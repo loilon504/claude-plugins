@@ -128,3 +128,7 @@ Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact view
 - **fixed** highlight left arrows and unnamed boxes bright: every unchosen diagram part now fades, and a
   pinned component shows even in a later step.
 - SKILL.md step 10: check the published link with Claude in Chrome, in whichever motion mode it runs.
+- **fixed** (user comment on B: "ảnh demo bị vỡ và mờ"): the hero shots were 1x browser-pane crops (695x500)
+  shown on a 2x screen, and the lazy page left icons broken. New `scripts/capture.cjs` takes element shots
+  at 2x in headless Chrome with overlays hidden; B now uses 1454x1072 WebP shots (29-50 KB each). SKILL.md
+  step 2 says to capture at 2x and open every shot before using it.

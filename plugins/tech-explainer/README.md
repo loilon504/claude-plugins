@@ -22,6 +22,7 @@ Ask for it in words ("explain how X and Y work together, as a page") or by name.
 - Python 3. The build cuts the icon font with fontTools; when it is not installed and `uv` is, the build runs
   itself through `uv run --with fonttools --with brotli`. With neither, a built-in set of 158 common icons is
   embedded and the build stops if the page uses another.
+- Optional: Node 22+ and Google Chrome or Chromium, for `scripts/capture.cjs` shots of live pages.
 - Optional: Node with Playwright and Chromium, for `scripts/shoot.cjs` screenshots (else the desktop app's
   browser pane, over localhost).
 
