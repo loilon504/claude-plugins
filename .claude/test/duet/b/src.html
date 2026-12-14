@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Claude Duet ngoài đời</title>
+<meta name="claude:search" content="Trang tiếng Việt giải thích Claude Duet, agent chủ động của Anthropic, qua cách người dùng thật dùng nó trong công việc: ảnh chụp một ngày làm việc, sơ đồ chạy từng bước của một vòng check-in, bảng các việc đã giao và kết quả, ý kiến người dùng, giới hạn và câu hỏi thường gặp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*@FONTS@*/
+/*@BASE@*/
+td .nf { margin-right: 4px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow"><i class="nf">&#xF167A;</i>Anthropic · Claude Duet · 12/2026</div>
+  <h1>Claude Duet ngoài đời</h1>
+  <p class="lead">Duet là app riêng, tự nhắn bạn trước: đọc mail, Slack, lịch rồi soạn sẵn việc chờ bạn duyệt. Người dùng thật khen phần brief và gom dữ liệu, chê chậm và hay im lặng.</p>
+  <div class="legend">
+    <span class="chip" data-c="apps"><i class="nf c-blue">&#xF01F0;</i>ứng dụng của bạn</span>
+    <span class="chip" data-c="duet"><i class="nf c-amber">&#xF167A;</i>Claude Duet</span>
+    <span class="chip" data-c="tasks"><i class="nf c-plum">&#xF05C7;</i>Tasks</span>
+    <span class="chip" data-c="you"><i class="nf c-slate">&#xF0013;</i>bạn</span>
+    <span class="chip" data-c="cloud"><i class="nf c-olive">&#xF059F;</i>trình duyệt cloud</span>
+    <span class="chip" data-c="code"><i class="nf c-teal">&#xF018D;</i>Claude Code</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#day"><i class="nf">&#xF0150;</i>Một ngày</a>
+    <a href="#loop"><i class="nf">&#xF167A;</i>Một vòng check-in</a>
+    <a href="#uses"><i class="nf">&#xF05C7;</i>Họ giao việc gì</a>
+    <a href="#voices"><i class="nf">&#xF0822;</i>Họ nói gì</a>
+    <a href="#limits"><i class="nf">&#xF002A;</i>Chỗ còn vấp</a>
+    <a href="#start"><i class="nf">&#xF0336;</i>Bắt đầu thế nào</a>
+    <a href="#questions"><i class="nf">&#xF0625;</i>Hỏi đáp</a>
+  </nav>
+</header>
+
+<!-- ============ hero: real media ============ -->
+<section class="hero" id="day" aria-label="Một ngày với Duet">
+  <figure class="fig" data-toggle>
+    <div class="seg" role="group" aria-label="Giờ trong ngày">
+      <button type="button" data-show="t1" aria-pressed="true">8:30 brief</button>
+      <button type="button" data-show="t2" aria-pressed="false">11:05 sửa đề xuất</button>
+      <button type="button" data-show="t3" aria-pressed="false">13:50 nhắc lời hứa</button>
+      <button type="button" data-show="t4" aria-pressed="false">16:10 làm nháp</button>
+    </div>
+    <div data-view="t1"><span class="shot-lbl">8:30 · Brief buổi sáng: 3 mail cần trả lời, 1 quyết định, tài liệu cho cuộc họp 10h.</span>
+      <img class="shot" src="img/0830-brief.png" alt="Màn hình Morning brief trên điện thoại: Reply to 3 emails, Decide: move the offsite?, 10 am pricing review với nhãn Prep open." loading="lazy"></div>
+    <div data-view="t2"><span class="shot-lbl">11:05 · Biên bản họp về qua mail, Duet tự thêm lộ trình 2 giai đoạn vào đề xuất.</span>
+      <img class="shot" src="img/1105-proposal.png" alt="Tài liệu Customer proposal, dòng Edited by Claude Duet just now, bảng Timeline: 1. Pilot hai team tháng 1, 2. Rollout mọi vùng tháng 3." loading="lazy"></div>
+    <div data-view="t3"><span class="shot-lbl">13:50 · Bạn hứa gửi cập nhật trước 14h. Duet soạn sẵn tin Slack, chờ bạn bấm Gửi.</span>
+      <img class="shot" src="img/1350-draft.png" alt="Duet nhắn: You told Tomas you'd send the launch update by 2 PM, kèm bản nháp tin Slack gửi Tomas trong #launch và hai nút Edit, Send." loading="lazy"></div>
+    <div data-view="t4"><span class="shot-lbl">16:10 · Bạn đọc 3 việc dồn lại; Duet làm nháp dự báo doanh thu và bộ slide.</span>
+      <img class="shot" src="img/1610-forecast.png" alt="Artifact Revenue forecast, First draft by Claude Duet, biểu đồ cột bốn quý từ 1,2 đến 2,1 triệu đô." loading="lazy"></div>
+    <figcaption>Ảnh chụp demo trên <a href="https://claude.com/product/claude-duet">trang sản phẩm</a> của Anthropic, ngày 15/12/2026. Đây là kịch bản mẫu của hãng, không phải tài khoản thật.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ loop ============ -->
+<section id="loop">
+  <h2><span class="ib amber"><i class="nf">&#xF167A;</i></span>Một vòng check-in, từng bước</h2>
+  <div class="prose"><p>Duet không theo dõi liên tục: cứ vài giờ nó xem lại các ứng dụng một lần. Bấm Tiếp để xem một vòng.</p></div>
+  <figure class="fig" data-steps="2200" data-autoplay>
+    <div class="scroll">
+    <svg class="dg" viewBox="0 0 1160 270" role="img" aria-label="Duet đọc ứng dụng của bạn, gom việc vào Tasks, hỏi bạn, rồi mới gửi; việc lớn chạy trên trình duyệt cloud hoặc phiên Claude Code; giao dịch chứng khoán và chuyển tiền luôn bị chặn.">
+      <defs>
+        <marker id="d1b" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-blue" d="M0,0 L8,4 L0,8 z"/></marker>
+        <marker id="d1a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-amber" d="M0,0 L8,4 L0,8 z"/></marker>
+        <marker id="d1p" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-plum" d="M0,0 L8,4 L0,8 z"/></marker>
+        <marker id="d1g" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-good" d="M0,0 L8,4 L0,8 z"/></marker>
+        <marker id="d1o" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-olive" d="M0,0 L8,4 L0,8 z"/></marker>
+        <marker id="d1t" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah-teal" d="M0,0 L8,4 L0,8 z"/></marker>
+      </defs>
+      <g data-step="1">
+        <g data-c="apps">
+          <rect class="b-blue" x="30" y="40" width="210" height="64" rx="10"/>
+          <text class="ttl t-blue" x="135" y="67" text-anchor="middle"><tspan class="ic">&#xF01F0;</tspan> ứng dụng</text>
+          <text class="sub" x="135" y="88" text-anchor="middle">Gmail, Slack, Lịch, CRM</text>
+        </g>
+        <g data-c="duet">
+          <rect class="b-amber" x="340" y="40" width="210" height="64" rx="10"/>
+          <text class="ttl t-amber" x="445" y="67" text-anchor="middle"><tspan class="ic">&#xF167A;</tspan> Claude Duet</text>
+          <text class="sub" x="445" y="88" text-anchor="middle">xem lại mỗi vài giờ</text>
+        </g>
+        <line class="ln ln-blue" x1="240" y1="72" x2="336" y2="72" marker-end="url(#d1b)"/>
+        <text class="sub halo" x="288" y="62" text-anchor="middle">đọc</text>
+        <circle class="pkt pkt-blue" r="6"><animateMotion dur="0.8s" begin="indefinite" fill="freeze" path="M240,72 L330,72"/></circle>
+      </g>
+      <g data-step="2" data-c="tasks">
+        <rect class="b-plum" x="650" y="40" width="210" height="64" rx="10"/>
+        <text class="ttl t-plum" x="755" y="67" text-anchor="middle"><tspan class="ic">&#xF05C7;</tspan> Tasks</text>
+        <text class="sub" x="755" y="88" text-anchor="middle">nháp sẵn, chờ bạn duyệt</text>
+        <line class="ln ln-amber" x1="550" y1="72" x2="646" y2="72" marker-end="url(#d1a)"/>
+        <text class="sub halo" x="598" y="62" text-anchor="middle">tạo việc</text>
+        <circle class="pkt pkt-amber" r="6"><animateMotion dur="0.8s" begin="indefinite" fill="freeze" path="M550,72 L640,72"/></circle>
+      </g>
+      <g data-step="3" data-c="you">
+        <rect class="b-slate" x="960" y="40" width="170" height="64" rx="10"/>
+        <text class="ttl t-slate" x="1045" y="67" text-anchor="middle"><tspan class="ic">&#xF0013;</tspan> bạn</text>
+        <text class="sub" x="1045" y="88" text-anchor="middle">Gửi hoặc Sửa</text>
+        <line class="ln ln-plum" x1="860" y1="72" x2="956" y2="72" marker-end="url(#d1p)"/>
+        <text class="sub halo" x="908" y="62" text-anchor="middle">cần bạn</text>
+        <circle class="pkt pkt-plum" r="6"><animateMotion dur="0.8s" begin="indefinite" fill="freeze" path="M860,72 L950,72"/></circle>
+      </g>
+      <g data-step="4">
+        <rect class="b-good" x="960" y="190" width="170" height="64" rx="10"/>
+        <text class="ttl t-good" x="1045" y="217" text-anchor="middle">Duet gửi đi</text>
+        <text class="sub" x="1045" y="238" text-anchor="middle">mail, Slack, ký</text>
+        <line class="ln ln-good" x1="1045" y1="104" x2="1045" y2="186" marker-end="url(#d1g)"/>
+        <text class="sub halo" x="1035" y="150" text-anchor="end">bấm Gửi</text>
+        <circle class="pkt pkt-good" r="6"><animateMotion dur="0.8s" begin="indefinite" fill="freeze" path="M1045,104 L1045,180"/></circle>
+        <rect class="b-bad" x="30" y="190" width="210" height="64" rx="10"/>
+        <text class="ttl t-bad" x="135" y="217" text-anchor="middle">luôn bị chặn</text>
+        <text class="sub" x="135" y="238" text-anchor="middle">chứng khoán, chuyển tiền</text>
+      </g>
+      <g data-step="5">
+        <g data-c="cloud">
+          <rect class="b-olive" x="340" y="190" width="210" height="64" rx="10"/>
+          <text class="ttl t-olive" x="445" y="217" text-anchor="middle"><tspan class="ic">&#xF059F;</tspan> trình duyệt cloud</text>
+          <text class="sub" x="445" y="238" text-anchor="middle">laptop tắt vẫn chạy</text>
+          <line class="ln ln-olive" x1="445" y1="104" x2="445" y2="186" marker-end="url(#d1o)"/>
+          <text class="sub halo" x="455" y="165">thiếu connector</text>
+        </g>
+        <g data-c="code">
+          <rect class="b-teal" x="650" y="190" width="210" height="64" rx="10"/>
+          <text class="ttl t-teal" x="755" y="217" text-anchor="middle"><tspan class="ic">&#xF018D;</tspan> Claude Code</text>
+          <text class="sub" x="755" y="238" text-anchor="middle">mở phiên, nhắn phiên</text>
+          <path class="ln ln-teal" d="M520,104 L520,140 L755,140 L755,186" marker-end="url(#d1t)"/>
+          <text class="sub halo" x="637" y="132" text-anchor="middle">việc code</text>
+          <circle class="pkt pkt-teal" r="6"><animateMotion dur="1.1s" begin="indefinite" fill="freeze" path="M520,104 L520,140 L755,140 L755,180"/></circle>
+        </g>
+      </g>
+    </svg>
+    </div>
+    <ol class="step-notes">
+      <li><b>Duet đọc ứng dụng</b> qua connector của tài khoản Claude, vài giờ một lần, và mỗi sáng cho brief.</li>
+      <li><b>Nó gom thành việc</b> trong Tasks: bản nháp mail, tài liệu họp, việc bạn đã hứa.</li>
+      <li><b>Việc quan trọng chờ bạn:</b> nhãn Needs input, bạn chọn Gửi hoặc Sửa.</li>
+      <li><b>Bạn bấm Gửi thì nó mới gửi.</b> Mua bán chứng khoán và chuyển tiền bị chặn kể cả khi bạn duyệt.</li>
+      <li><b>Việc lớn chạy trên cloud:</b> trình duyệt riêng khi thiếu connector, hoặc một phiên Claude Code.</li>
+    </ol>
+    <figcaption>Theo <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">help center</a> và <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">bài 10/12/2026</a>. Việc chạy theo lịch hẹn có thể không hỏi lại.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ uses ============ -->
+<section id="uses">
+  <h2><span class="ib plum"><i class="nf">&#xF05C7;</i></span>Người dùng thật giao việc gì</h2>
+  <div class="prose"><p>Mười hai việc từ bốn bài dùng thử, tháng 10 đến 11/2026. Điểm là thang 10 của Diana (AI Agents Library).</p></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Việc</th><th>Ai thử</th><th>Connector</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Chuẩn bị buổi live</td><td>Diana</td><td>Gmail, Lịch, Drive</td><td><i class="nf c-good">&#xF05E1;</i>10 · nhận ra đây là livestream, không phải cuộc họp</td></tr>
+        <tr><td class="k">Brief tuần 21–28/10</td><td>Diana</td><td>Gmail, 5 lịch, Drive, Brevo</td><td><i class="nf c-good">&#xF05E1;</i>10 · sửa từng dòng tại chỗ</td></tr>
+        <tr><td class="k">So sánh 5 agent, xuất PDF</td><td>Diana</td><td>web</td><td><i class="nf c-good">&#xF05E1;</i>10 · PDF 14 trang theo màu thương hiệu; việc chậm nhất</td></tr>
+        <tr><td class="k">Bảng tính 4 tab</td><td>Diana</td><td>Drive</td><td><i class="nf c-good">&#xF05E1;</i>9,6 · 1.958 công thức chạy đúng; xem trước trong app không tính</td></tr>
+        <tr><td class="k">Lọc hộp thư 7 ngày</td><td>Diana</td><td>Gmail</td><td><i class="nf c-good">&#xF05E1;</i>9,3 · không bịa việc từ mail tự động</td></tr>
+        <tr><td class="k">Trang web giới thiệu</td><td>Diana</td><td>skill riêng</td><td><i class="nf c-good">&#xF05E1;</i>8,9 → 10 khi gọi skill của cô</td></tr>
+        <tr><td class="k">Tổng hợp pipeline bán hàng</td><td>Claire Vo</td><td>Slack, mail, CRM</td><td><i class="nf c-good">&#xF05E1;</i>nhanh, thắng lớn nhất của bài</td></tr>
+        <tr><td class="k">3 việc nghiên cứu YouTube</td><td>No Code MBA</td><td>không</td><td><i class="nf c-good">&#xF05E1;</i>hiện ở Tasks với kế hoạch và tiến độ</td></tr>
+        <tr><td class="k">Kế hoạch nhiều tuần</td><td>The Verge</td><td>mail, lịch, Docs, Slack</td><td><i class="nf c-good">&#xF05E1;</i>thấy ngày nghỉ đè hạn nộp, soạn ghi chú cho biên tập</td></tr>
+        <tr><td class="k">Lọc mail và Slack</td><td>Claire Vo</td><td>Gmail, Slack</td><td><i class="nf c-amber">&#xF002A;</i>tạm được; thứ tự ưu tiên lệch</td></tr>
+        <tr><td class="k">Slide bán hàng</td><td>Claire Vo</td><td>Docs, Figma</td><td><i class="nf c-amber">&#xF002A;</i>bỏ qua font và Figma của thương hiệu</td></tr>
+        <tr class="hl"><td class="k">Biên bản từ file MP3</td><td>Diana</td><td>Drive</td><td><i class="nf c-bad">&#xF015D;</i>không chép được lời; hỏi xin transcript, không đoán</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout good"><i class="nf">&#xF0336;</i><p>Mẫu chung: Duet giỏi <b>gom từ nhiều nguồn</b> (mail, lịch, CRM) và soạn nháp; yếu khi cần đúng thiết kế hoặc xử lý âm thanh.</p></div>
+</section>
+
+<!-- ============ voices ============ -->
+<section id="voices">
+  <h2><span class="ib"><i class="nf">&#xF0822;</i></span>Họ nói gì</h2>
+  <div class="evidence">
+    <div class="ev good">
+      <div class="ev-head"><i class="nf">&#xF05C7;</i><a href="https://www.aiagentslibrary.com/blog/claude-duet-review/">AI Agents Library</a><span>28/10/2026</span></div>
+      <p>Chủ doanh nghiệp nhỏ, 10 việc thật, trung bình <b>9,7/10</b> cho 9 việc chấm được.</p>
+      <p class="means">Hợp người làm việc trên Gmail và Google Workspace.</p>
+    </div>
+    <div class="ev good">
+      <div class="ev-head"><i class="nf">&#xF018D;</i><a href="https://fig.blue/posts/duet-is-the-future/">fig.blue</a><span>29/10/2026</span></div>
+      <p>Dev dùng kênh làm tầng quản lý, mỗi kênh một repo, việc nhỏ chạy trong sandbox.</p>
+      <p class="means">Đã thay phần lớn quy trình AI của anh ấy; lỗi: luồng ẩn, quyền repo không gắn.</p>
+    </div>
+    <div class="ev good">
+      <div class="ev-head"><i class="nf">&#xF0150;</i><a href="https://www.nocode.mba/articles/claude-duet-review">No Code MBA</a><span>11/11/2026</span></div>
+      <p>Một kênh cho mỗi kênh YouTube, check-in 8h sáng ngày thường.</p>
+      <p class="means">Buổi đầu đáng dùng; khả năng tự đề xuất việc chưa được kiểm.</p>
+    </div>
+    <div class="ev warn">
+      <div class="ev-head"><i class="nf">&#xF051F;</i><a href="https://www.chatprd.ai/how-i-ai/claude-duet-review">ChatPRD · Claire Vo</a><span>26/10/2026</span></div>
+      <p>Có luồng chạy <b>hơn 10 phút</b>, Duet im lặng nên cô quên luôn việc đã giao.</p>
+      <p class="means">Đẹp nhưng chưa thành agent chính; chỉ một người dùng, không chia sẻ nhóm.</p>
+    </div>
+    <div class="ev warn">
+      <div class="ev-head"><i class="nf">&#xF002A;</i><a href="https://cctest.ai/en/articles/claude-duet-review-useful-at-connecting-dots-still-bad-at-restraint">CCTest, theo The Verge</a><span>13/11/2026</span></div>
+      <p>Báo động sớm về bài chờ biên tập, bỏ qua múi giờ của biên tập viên.</p>
+      <p class="means">Giỏi nối dữ kiện, chưa biết lúc nào nên im.</p>
+    </div>
+    <div class="ev bad">
+      <div class="ev-head"><i class="nf">&#xF0822;</i><a href="https://news.ycombinator.com/item?id=50292727">Hacker News</a><span>10–12/2026</span></div>
+      <p>Khoảng 8 bình luận dùng thật: 3 khen kênh và trả lời gọn, 3 bị chặn (vùng, đăng nhập, Dropbox), 1 lẫn lộn.</p>
+      <p class="means">Rào cản lớn nhất là truy cập, chưa phải chất lượng.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ limits ============ -->
+<section id="limits">
+  <h2><span class="ib bad"><i class="nf">&#xF002A;</i></span>Chỗ còn vấp</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Vấp</th><th>Nguồn</th><th>Cách né</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><i class="nf c-amber">&#xF051F;</i>Chậm, lặng lẽ</td><td>Claire Vo, HN</td><td>Giao việc vào Tasks và xem tab đó, đừng chờ nó nhắn</td></tr>
+        <tr><td class="k"><i class="nf c-amber">&#xF0150;</i>Không theo dõi liên tục</td><td>help center</td><td>Việc gấp vẫn tự xem; Duet check vài giờ một lần</td></tr>
+        <tr><td class="k"><i class="nf c-amber">&#xF04C5;</i>Ăn chung hạn mức</td><td>help center</td><td>Việc nền tính vào hạn mức tuần; hết hạn mức thì brief dừng</td></tr>
+        <tr><td class="k"><i class="nf c-amber">&#xF0B58;</i>Chỉ một người</td><td>Claire Vo</td><td>Team plan bật từ 17/12/2026; chưa thấy ai thử chia sẻ</td></tr>
+        <tr><td class="k"><i class="nf c-bad">&#xF12FD;</i>Không có ở EEA, UK, Thụy Sĩ</td><td>changelog</td><td>Tính theo nước thanh toán gói Claude</td></tr>
+        <tr><td class="k"><i class="nf c-bad">&#xF015D;</i>Không gọi điện, nhắn SMS</td><td>help center</td><td>Dùng mail hoặc Slack</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ start ============ -->
+<section id="start">
+  <h2><span class="ib olive"><i class="nf">&#xF0336;</i></span>Bắt đầu thế nào cho đáng</h2>
+  <div class="prose"><p>Ba câu nhờ việc mẫu của Anthropic, kèm ghi chú (chữ nghiêng vàng) từ các bài dùng thử.</p></div>
+  <div class="cfg">
+    <div class="cfg-head"><b>claude.ai/duet · khung chat chính</b><span>→ mỗi câu thành một việc trong Tasks</span></div>
+<pre><span class="kw">Check Stripe for unpaid invoices</span> and draft reminder emails for me to approve.
+                                     <span class="an">← loại việc ăn điểm: gom dữ liệu + soạn nháp, bạn bấm Gửi</span>
+<span class="kw">Pull together a brief on this company</span> before my 2 pm meeting.
+                                     <span class="an">← Diana chấm 10/10 cho việc chuẩn bị họp tương tự</span>
+<span class="kw">Every Friday at 3 pm</span>, list what I committed to this week.
+                                     <span class="an">← việc theo lịch có thể chạy mà không hỏi lại</span></pre>
+  </div>
+  <div class="opts">
+    <div class="opt">
+      <h3><span class="ib good"><i class="nf">&#xF05E1;</i></span>Giao ngay</h3>
+      <ul><li>Brief sáng và tài liệu họp</li><li>Lọc hộp thư, nháp trả lời</li><li>Tổng hợp từ CRM, Stripe, Drive</li><li>Bản nháp đầu: PDF, bảng tính, trang web</li></ul>
+    </div>
+    <div class="opt">
+      <h3><span class="ib bad"><i class="nf">&#xF015D;</i></span>Chưa nên giao</h3>
+      <ul><li>Việc gấp tính bằng phút</li><li>Slide cần đúng thiết kế thương hiệu</li><li>Ghi âm chưa có transcript</li><li>Việc cả nhóm cùng theo dõi</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ questions ============ -->
+<section id="questions">
+  <h2><span class="ib"><i class="nf">&#xF0625;</i></span>Hỏi đáp</h2>
+  <div class="verdict warn">
+    <i class="nf">&#xF1740;</i>
+    <div><b>Đáng bật nếu bạn đã có gói Pro trở lên và sống trong Gmail, Slack, lịch.</b><p>Không tốn thêm tiền; cái giá là chậm và hạn mức chung.</p></div>
+    <span class="tag">nên thử</span>
+  </div>
+  <div class="answers">
+    <div class="answer"><span class="n">1</span><b>Duet khác app Claude thường ở chỗ nó nhắn trước.</b><p>Cùng bộ nhớ, skill, connector; nhưng nó tự check vài giờ một lần và chạy việc nền trên máy cloud riêng.</p></div>
+    <div class="answer"><span class="n">2</span><b>Nó không tự gửi mail hay trả tiền khi chưa hỏi.</b><p>Việc quan trọng chờ bạn duyệt; chứng khoán và chuyển tiền bị chặn hẳn. Việc theo lịch có thể bỏ qua bước hỏi.</p></div>
+    <div class="answer"><span class="n">3</span><b>Gói Pro, Max, Ultra, Team; mặc định Opus 5.5.</b><p>Max, Ultra và đa số ghế Team Premium đổi được sang Fable 5.2; Pro không chọn được model.</p></div>
+  </div>
+</section>
+
+<section id="checked">
+  <div class="opts">
+    <div class="opt"><h3><i class="nf c-good">&#xF05E1;</i>Đã kiểm</h3><ul><li>5 trang chính thức của Anthropic, đọc 15/12/2026</li><li>5 bài review và 3 thread HN, đọc cùng ngày</li><li>Ảnh chụp trực tiếp từ trang sản phẩm</li></ul></div>
+    <div class="opt"><h3><i class="nf c-bad">&#xF002A;</i>Chưa kiểm</h3><ul><li>Chưa tự chạy Duet trên tài khoản thật</li><li>Việc 7–10 của Diana đọc qua bản tóm tắt</li><li>Thread Reddit, chỉ biết qua TechRadar</li></ul></div>
+  </div>
+</section>
+
+<footer>
+  <p><i class="nf">&#xF062C;</i> Đọc ngày 15/12/2026 từ: <a href="https://claude.com/product/claude-duet">trang sản phẩm</a>, <a href="https://claude.com/resources/articles/claude-duet">bài ra mắt 21/10</a>, <a href="https://claude.com/changelog/claude-duet-out-of-research-preview">changelog 10/12</a>, <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">bài 10/12</a>, <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">help center</a>; review của <a href="https://www.chatprd.ai/how-i-ai/claude-duet-review">ChatPRD</a>, <a href="https://www.nocode.mba/articles/claude-duet-review">No Code MBA</a>, <a href="https://www.aiagentslibrary.com/blog/claude-duet-review/">AI Agents Library</a>, <a href="https://cctest.ai/en/articles/claude-duet-review-useful-at-connecting-dots-still-bad-at-restraint">CCTest</a>, <a href="https://www.eesel.ai/blog/claude-duet-review">eesel</a>; <a href="https://news.ycombinator.com/item?id=50292727">HN 50292727</a>, <a href="https://news.ycombinator.com/item?id=50186037">HN 50186037</a>, <a href="https://news.ycombinator.com/item?id=50841937">HN 50841937</a>.</p>
+  <p>Ảnh: chụp từ demo trên trang sản phẩm Anthropic, bản quyền thuộc Anthropic.</p>
+</footer>
+
+</div>
+<script>/*@JS@*/</script>
