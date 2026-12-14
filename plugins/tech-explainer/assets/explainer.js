@@ -9,6 +9,9 @@
    [data-c="name"] the same component everywhere (legend chip, diagram group, table row). Hovering,
                    focusing or tapping a chip, or hovering a diagram group, lights that component up.
    video[autoplay] paused, with controls, when the reader asks for reduced motion.
+   <html data-sound> a soft click (about 20 ms, made with Web Audio, no file) when the reader presses a
+                   step, view or chip button. Only on a press, never on autoplay. Leave the attribute out
+                   for silence.
 
    Reduced motion: no autoplay, no moving packets, no transitions; stepping by hand still works.
    Test it: the artifact viewer honours the OS setting, so check a page with reduced motion on and off. */
@@ -20,6 +23,32 @@
   const T = vi
     ? { back: '‹ Trước', next: 'Tiếp ›', play: '▶ Chạy', pause: '❚❚ Dừng', again: '↺ Lại', step: 'Bước' }
     : { back: '‹ Back', next: 'Next ›', play: '▶ Play', pause: '❚❚ Pause', again: '↺ Again', step: 'Step' };
+
+  // ---- soft click: a short band-passed noise burst, built once on the first press ----
+  let audio = null, noise = null;
+  const tick = (on = true) => {
+    if (!root.hasAttribute('data-sound')) return;
+    try {
+      if (!audio) {
+        audio = new AudioContext();
+        noise = audio.createBuffer(1, Math.round(audio.sampleRate * 0.03), audio.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 4);
+      }
+      if (audio.state === 'suspended') audio.resume();
+      const src = audio.createBufferSource(), band = audio.createBiquadFilter(), gain = audio.createGain();
+      src.buffer = noise;
+      band.type = 'bandpass'; band.Q.value = 1.2;
+      band.frequency.value = (on ? 3200 : 2400) * (0.95 + Math.random() * 0.1);
+      gain.gain.value = 0.35;
+      src.connect(band).connect(gain).connect(audio.destination);
+      src.start();
+    } catch (e) { /* no Web Audio: stay silent */ }
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.stepbar button, .seg button');
+    if (b && !b.disabled) tick();
+  });
 
   const button = (label, cls) => {
     const b = document.createElement('button');
@@ -118,6 +147,7 @@
       pinned = pinned === chip.dataset.c ? null : chip.dataset.c;
       for (const c of document.querySelectorAll('.chip[data-c]')) c.setAttribute('aria-pressed', String(c.dataset.c === pinned));
       light(pinned);
+      tick(!!pinned);  /* pinning clicks a little higher than letting go */
     };
     chip.addEventListener('click', toggle);
     chip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });

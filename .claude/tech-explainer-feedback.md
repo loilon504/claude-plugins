@@ -132,3 +132,7 @@ Chrome there runs with `prefers-reduced-motion: reduce`, which the artifact view
   shown on a 2x screen, and the lazy page left icons broken. New `scripts/capture.cjs` takes element shots
   at 2x in headless Chrome with overlays hidden; B now uses 1454x1072 WebP shots (29-50 KB each). SKILL.md
   step 2 says to capture at 2x and open every shot before using it.
+- **added** (user comment on B: soft click sounds on presses): `<html data-sound>` in the template gives
+  step, view and chip presses a ~20 ms band-passed noise click made with Web Audio (no file, never on
+  autoplay; pinning clicks higher than letting go). Checked in headless Chrome: 4 presses, 4 sounds, one
+  AudioContext. Not heard by ear here.
