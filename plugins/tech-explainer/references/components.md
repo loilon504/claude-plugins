@@ -6,18 +6,139 @@ Icons are Nerd Font codepoints written as entities (`&#xF0982;`); find them with
 
 ## Page frame
 
-The header (eyebrow, h1, lead, legend, table of contents) and the key cards are in `assets/template.html`.
-Each `<section>` gets an `id` the table of contents links to, and a heading with an icon badge:
+The head tags, header (eyebrow, h1, lead, legend, table of contents), a hero and the script marker are in
+`assets/template.html`. Each `<section>` gets an `id` the table of contents links to, and a heading with an
+icon badge:
 
 ```html
 <section id="startup">
   <h2><span class="ib SLOT"><i class="nf">&#xF0425;</i></span>When the container starts</h2>
-  <div class="prose"><p>Running text stays in .prose, about 72 characters wide.</p></div>
+  <div class="prose"><p>One or two short sentences on what the block below shows.</p></div>
+  …the block that carries it: figure, table, config, code proof, gallery…
 </section>
 ```
 
 `.ib` alone is a plain badge; `.ib SLOT` tints it. An `h3` takes the same badge. `.muted` greys text,
-`.c-SLOT` colours an icon or a word, `.mono` sets JetBrains Mono.
+`.c-SLOT` colours an icon or a word, `.mono` sets JetBrains Mono. A legend chip carries `data-c="name"`
+(see "Find a component everywhere").
+
+## Hero
+
+The first thing under the header: ONE of real media, a verdict, or the main diagram (the template's
+stepping diagram). Not a row of cards: readers skip them.
+
+```html
+<section class="hero" aria-label="At a glance">
+  <figure class="fig">
+    <img class="shot" src="img/demo.gif" alt="What happens in the clip, in a sentence." loading="lazy">
+    <figcaption>What to watch for. <a class="src-link" href="https://…">Source: project README</a></figcaption>
+  </figure>
+</section>
+```
+
+A video hero uses the "Video" block below inside the same `figure`.
+
+## Verdict
+
+For "should I use / install / trust this?". States: `good`, `warn`, `bad`, or none (unknown, slate).
+
+```html
+<div class="verdict good">
+  <i class="nf">&#xF0CC8;</i>
+  <div><b>Safe to install, with one caveat.</b><p>Reads the repo only; the installer downloads a binary.</p></div>
+  <span class="tag">safe</span>
+</div>
+```
+
+The bold line is the answer; the line under it is the one reason. Link the proof section below it if needed.
+
+## Gallery
+
+Screenshots, GIFs and clips of the real thing, each with a one-line caption and its source.
+
+```html
+<div class="gal">
+  <figure class="fig">
+    <img class="shot" src="img/sidebar.png" alt="What the screenshot shows." loading="lazy">
+    <figcaption>What to look at. <a class="src-link" href="https://…">Source</a></figcaption>
+  </figure>
+  <figure class="fig">…</figure>
+</div>
+```
+
+Every `img` has `alt` saying what it shows (check.py fails without it). Media files live in `img/` beside
+`src.html`; `build.py` copies them out and `publish_files` sends them with the page.
+
+## Video
+
+Short clips (under ~15 s) as MP4 or WebM: far smaller than a GIF of the same length.
+
+```html
+<video class="shot" src="img/flow.mp4" autoplay loop muted playsinline aria-label="What the clip shows."></video>
+```
+
+`autoplay` needs `muted playsinline`; `explainer.js` pauses it and shows controls under reduced motion. For
+a longer clip drop `autoplay loop` and add `controls preload="metadata" poster="img/flow.png"`.
+
+## Before and after
+
+Two images side by side, labelled (works everywhere, no script):
+
+```html
+<div class="pair">
+  <div><span class="lbl">Before: default</span><img class="shot" src="img/before.png" alt="…" loading="lazy"></div>
+  <div><span class="lbl">After: with the preset</span><img class="shot" src="img/after.png" alt="…" loading="lazy"></div>
+</div>
+```
+
+Or one view at a time with a switch, when the difference is in the same place and flipping shows it best
+(screens, configs, diagrams, tables; any block can be a view):
+
+```html
+<figure class="fig" data-toggle>
+  <div class="seg" role="group" aria-label="Show">
+    <button type="button" data-show="before" aria-pressed="true">Before</button>
+    <button type="button" data-show="after" aria-pressed="false">After</button>
+  </div>
+  <div data-view="before"><img class="shot" src="img/before.png" alt="…"></div>
+  <div data-view="after"><img class="shot" src="img/after.png" alt="…"></div>
+  <figcaption>What changes, in a sentence.</figcaption>
+</figure>
+```
+
+Without the script the switch hides and both views show, one after the other. More than two views is fine
+(`data-show="a|b|c"`); keep the views the same size so the page does not jump.
+
+## No image
+
+When a section would show media but none exists, say so; never draw a fake screenshot.
+
+```html
+<div class="noimg">The repo has no screenshots or demo.</div>
+```
+
+## User evidence
+
+What real users report, as cards: source and date, a few quoted words, what it means for the reader.
+
+```html
+<div class="evidence">
+  <div class="ev good">
+    <div class="ev-head"><i class="nf">&#xF02A4;</i><a href="https://…">Hacker News thread</a><span>2026-12-02</span></div>
+    <p><q>a few words they said</q></p>
+    <p class="means">What it means: the setup takes minutes, not hours.</p>
+  </div>
+</div>
+```
+
+`good`, `warn` and `bad` mark the card's top edge. Quote a handful of words, never a whole post; say how many
+reports agree when it is a pattern ("12 of 15 comments"). Keep each card's source link so the claim can be checked.
+
+## Find a component everywhere
+
+Give each component the same `data-c` on its legend chip, its diagram group (`<g data-c="worker">`) and its
+table rows (`<tr data-c="worker">`). Hovering or focusing a chip lights that component up and dims the
+others; a tap or Enter pins it. Hovering a diagram group does the same. Nothing else to write.
 
 ## Figure
 

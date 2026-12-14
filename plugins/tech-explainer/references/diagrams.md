@@ -67,8 +67,39 @@ Heads in a row at the top, `life` lifelines down from each centre, then numbered
 phases. Calls run left to right, replies dashed back; a label sits 7px above its arrow with `halo`, starting
 14px from the caller (`text-anchor="end"` for replies). Rows every 30px.
 
+## Step through a flow
+
+When a diagram tells a sequence (a request travelling, a pipeline's stages, a startup order), let the reader
+step through it. Wrap each step's boxes, arrows and labels in a group with its number; the figure gets
+`data-steps` (optionally `data-steps="2400"` ms per step, and `data-autoplay` to play once when it scrolls
+into view) and one note per step:
+
+```html
+<figure class="fig" data-steps data-autoplay>
+  <div class="scroll"><svg class="dg" …>
+    <g data-c="worker" data-step="1">…the worker box…</g>
+    <g data-c="service" data-step="2">
+      …the service box, the arrow into it and its label…
+      <circle class="pkt pkt-teal" r="6"><animateMotion dur="0.9s" begin="indefinite" fill="freeze" path="M260,72 L460,72"/></circle>
+    </g>
+  </svg></div>
+  <ol class="step-notes">
+    <li><b>The worker wakes up</b> every 20 minutes.</li>
+    <li><b>It asks the service</b> for the latest build.</li>
+  </ol>
+</figure>
+```
+
+- `explainer.js` adds Back / Play / Next and a counter; parts after the current step fade to 12%, so the
+  whole layout stays visible and nothing jumps. Arrow keys step too.
+- A **packet** (`circle.pkt.pkt-SLOT`) with an `animateMotion` runs along its arrow when its step starts.
+  Its `path` follows the arrow and stops at the arrowhead. One packet a step.
+- Each note is one line: what happens at that step. Bold the actor. All notes show as a list without the script.
+- Reduced motion: no autoplay, no packets, no fades; the buttons still step.
+- Five to seven steps at most; a longer flow is two diagrams.
+
 ## Before publishing
 
-`python3 scripts/svgfit.py page.html` predicts every label's width and lists labels that leave their box
+`python3 scripts/check.py src.html` runs `svgfit.py`, which predicts every label's width and lists labels that leave their box
 or the viewBox; expect `labels over: 0`. Long names (paths, component names) are what overflow: widen the
 box or shorten the label, never shrink the font.
